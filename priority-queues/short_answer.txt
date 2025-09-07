@@ -1,0 +1,138 @@
+Before submitting this file, make sure that there are no more TODO
+placeholders remaining in the file (and remove this comment too).
+
+Warmup
+-------
+Q1. How do the values of the member variables of `allBalls[0]` change from iteration to iteration? Specifically, what happens to the values of `_id`, `_x`, and `_y`?
+A1. For allBalls[0], the _id variable stays constant and does not change. The _x variable is incremented by 3 everytime the program loops through. The _y variable
+is incremented by one
+
+Q2. How do the values of the member variables of the stuck ball change from iteration to iteration? Contrast this to your answer to the previous question.
+A2. _x alternates between 462 and 459 over and over. _y continuously decreasez by 5. This differs from allBalls[0] because one of its variables alternates between two values
+
+Q3. After forcing the stuck ball to position (0, 0), does the ball move normally from there or does it stay stuck?
+A3. The ball moves normally after moving the ball to the point (0,0)
+
+Q4. On your system, what is the observed consequence of these memory errors:
+- access an index outside the allocated array bounds?
+- delete same memory twice?
+- access memory after it has been deleted?
+A4. Accessing an index outside the allocated array bounds did not work and had some obscure data value instead of "banana"
+Error thrown when trying to delete same memory twice and pointer freed was not allocated correctly
+The label and priority data does not get changed when we delete the pointer. This is because we aren't actually editing
+the data at the memory address
+
+PQArray
+-------
+Q5. There are extensive comments in both the interface (`pqarray.h`) and implementation (`pqarray.cpp`). Explain how and why the comments in the interface differ from those in the implementation. Consider both the content and audience for the documentation.
+A5. The pqarray.h file is a header file and for a more general audience so it's descriptions are more brief and over arching description of the function's purpose. The comments in pqarray.cpp are made for us students and thus go in depth on the variables
+used and other properties that help code the function
+
+Q6. The class declares member variables `_numAllocated` and `_numFilled`. What is the difference between these two counts and why are both needed?
+A6. _numAllocated keeps track of the amount of memory spaces we created for the array and _numFilled tracks the amount of data that is currently
+being stored. We need both to determine when to resize the array i.e. when we fill up the current memory space
+
+Q7. Although code within the body of a member function can directly access the object's member variables, the implementer may instead choose to call public member functions to get information about the object. For example, note how the operations `isEmpty()` and `peek()` intentionally call `size()` instead of using `_numFilled` or how `dequeue()` calls `peek()` to retrieve the frontmost element. Why might be this be considered a better design?
+A7. It condense and simplifies the code which allows for easier reading while reducing the rist that we accidently edit or manipulate the variable
+
+Q8. Give the results from your time trials and explain how they support your prediction for the Big-O runtimes of `enqueue` and `dequeue`.
+A8. enqueue takes a vastly more amount of time for each increase in the array size compared to dequeue. This supports my hypothesis because dequeue runs on o(1). The increase in array size thus doesn't increase the runtime for dequeue so dequeue consistently takes near 0 seconds to complete while enqueue takes a long time.
+
+PQ Client
+---------
+Q9. Based on the Big O of `enqueue`/`dequeue`, what do you expect for the Big O of `pqSort` if using a `PQArray`? Run some timing trials to confirm your prediction, and include that data in your answer.
+A9. The big o runtime for pqSort is n^2 because you loop through the size and call enqueue, both of which have a o(n) notation so pqSort would have a runtime of n^2
+Array Size          Seconds
+1000                0.004s
+2000                0.018s
+4000                0.060s
+8000                0.237s
+This matches with my prediction because every doubling in array size results in a 4 times or 2^2 multiplication of the runtime
+
+Q10. Based on the Big O of `enqueue`/`dequeue`, what do you expect for the Big O of `topK` in terms of `k` and `n` if using a `PQArray`? Run some timing trials to confirm your prediction, and include that data in your answer.
+A10.
+
+Based of the big O runtime, k wont affect runtime while doubling n will double the runtime
+
+time trial for k:
+Line 106 TIME_OPERATION topK(stream, n) (n = 40) (size =   200000) completed in    0.174 secs
+Line 106 TIME_OPERATION topK(stream, n) (n = 80) (size =   200000) completed in    0.174 secs
+Line 106 TIME_OPERATION topK(stream, n) (n = 160) (size =   200000) completed in    0.176 secs
+Line 106 TIME_OPERATION topK(stream, n) (n = 320) (size =   200000) completed in    0.181 secs
+I was correct that changing k does not change the runtime
+
+time trial for n:
+Line 119 TIME_OPERATION topK(stream, k) (size =   300000) completed in    0.262 secs
+Line 119 TIME_OPERATION topK(stream, k) (size =   600000) completed in    0.527 secs
+Line 119 TIME_OPERATION topK(stream, k) (size =  1200000) completed in    1.058 secs
+Line 119 TIME_OPERATION topK(stream, k) (size =  2400000) completed in    2.115 secs
+I was correct that doubling the size of n would double the runtime
+
+PQHeap
+------
+Q11. Start with an empty binary heap and enqueue the nine `DataPoint`s in the order shown below and show the result. You only need to show the final heap, not intermediate steps. Draw the heap as tree-like diagram with root element on top, its two children below, and so on. Yes, we know that we're asking you to draw pictures in a text file (we love the [AsciiFlow](http://asciiflow.com/) tool for "drawing" in text).
+           1
+       3      2
+     6   5   9  4
+   8  7
+
+Q12. Make two calls to `dequeue` on the above binary heap and draw the updated result.
+
+One dequeue
+           2
+       3      4
+     6   5   9  7
+   8
+
+Two dequeue
+           3
+       5      4
+     6   8   9  7
+
+Q13. Draw the array representation of the binary heap above. Label each element with its array index.
+A13.
+
+1. { "B", 3 }
+2. { "A", 5 }
+3. { "R", 4 }
+4. { "S", 6 }
+5. { "O", 8 }
+6. { "V", 9 }
+7. { "K", 7 }
+
+
+
+Q14. Re-run the timing trials on `pqclient.cpp` and provide your results that confirm that `pqSort` runs in time O(NlogN) and `topK` in O(NlogK).
+A14.
+Line 150 TIME_OPERATION pqSort(v) (size =     1000) completed in    0.004 secs
+Line 150 TIME_OPERATION pqSort(v) (size =     2000) completed in    0.016 secs
+Line 150 TIME_OPERATION pqSort(v) (size =     4000) completed in    0.057 secs
+Line 150 TIME_OPERATION pqSort(v) (size =     8000) completed in    0.202 secs
+pqSort increments more than 2n but less than n^2
+
+Line 233 TIME_OPERATION topK(stream, k) (size =   200000) completed in    0.168 secs
+Line 233 TIME_OPERATION topK(stream, k) (size =   400000) completed in    0.337 secs
+Line 233 TIME_OPERATION topK(stream, k) (size =   800000) completed in    0.673 secs
+Line 233 TIME_OPERATION topK(stream, k) (size =  1600000) completed in    1.347 secs
+topK causes the runtime increments more than 2n but less than n^2
+
+Embedded Ethics
+---------------
+Q15. Consider the differences between this three-bin priority queue and the priority queue you implemented on your assignment. Which would be more efficient to insert elements into and why? More generally, what are the benefits and disadvantages of using the three-bin priority queue vs. a regular priority queue?
+A15. The three bin priority queue is more efficient because you are comparing three values instead of infinite possible numerical values so enqueuing requires no ordering. The benefits of a three bin is that it's faster but the elements are not ordered within each priority queue
+
+Q16. Describe a real-world system where a three-bin priority queue could be used. What factors would you use to distinguish between a low vs. medium vs. high priority element? What limitations might you need to consider when using a three-bin priority queue to represent this system?
+A16. Airplanes might need to classify passengers into first class, second class, and third class. First class passengers would be high priority and onwards. The order in which the passengers of the same class board does not matter. One limitation would be to ensure each boarding class
+is small enough so no structured/ordered boarding of each class is required.
+
+Q17. Different institutions consider different factors in admissions and convert criteria to numbers different ways.  Regardless of which specific factors are considered, should an admissions department use a purely numerical rankings based system? Why or why not?
+
+If yes, discuss what factors you think would be best to include when calculating numerical rankings and why those factors are well-represented as numbers. If not, discuss what factors you think should be considered in college admissions that would be difficult to represent as a numerical score. There are no right or wrong answers here - we're genuinely interested in your thoughts!
+A17. I think numerical rankings should be the sole determinant of college admissions. I think that having numerical stats like gpa, standardized testing, extracurricular rating, etc. standardizes the abilities of applications and ensures that comparison occurs on an equal playing field. I think academics, extracurriculars, and service work should be included. These are best
+represented by numbers because schools, tests, competitions, and service hours are quantifiable
+
+Q18. Describe a real-world system that requires ranking but in which classification with a single number misses important context (i.e. a priority queue might not be the best way to store the objects being ranked). Make sure to use an example that hasn't already been discussed in lecture or in this assignment.
+A18. Grades in school might reflect how you did on an exam or homework but does not reflect a student's interest or enthusiasm in the class which is important because those factors determine strongly how a student's future performance in a particular subject will be
+
+Q19. How would you design an implementation for the hospital's priority queue that dynamically determines which patient is the best match whenever a new organ becomes available? __Note:__ Your design does not have to be the fastest or most efficient.
+A19. One basic solution one could implement would be to add another function which dequeues the priority queue until the target patient is found. The value for that patient is changed and everything that was dequeued is enqueued again into the priority queue.

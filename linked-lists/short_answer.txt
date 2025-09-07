@@ -1,0 +1,57 @@
+Before submitting this file, make sure that there are no more TODO
+placeholders remaining in the file (and remove this comment too).
+
+Memory Debugging Warmup
+-----------------------
+Q1. What does the yellow background for a test case indicate in the SimpleTest result window?
+A1. The yellow background for a test case indicates that there is a memory leak
+
+Q2. What is the observed consequence of a test that uses `delete` on a memory address that has already been deallocated?
+A2. An error is terminated and the test case never finishes because of an abort error during runtime
+
+Q3. On your system, what is the observed consequence of `badDeallocate`? Under what circumstances (if any) did the buggy code trigger an error or crash?
+A3. Every run triggered a crash for 'badDeallocate' in my system, even when shrinking the for loops. It appears my system either rapidly reallocates the
+memory address or can detect the memory leaks better
+
+Q4. How is a segmentation fault presented on your system?
+A4. Occassionally the test would pass because the next pointer holds a valid memory address. Most of the time, the test case never finihses and an error
+is thrown in the application output console. The error regards deferencing a pointer to an invalid memory address
+
+Labyrinth
+---------
+Q5. Give a different valid path through the example labyrinth that collects all three magical items.
+A5. WNNEWSSEESNWSEEN
+
+Sorting Linked Lists
+---------------------
+Q6. If the `deallocateList` utility function were implemented recursively, give a rough estimate of the maximum length list it could successfully handle. What would be the observed result from attempting to deallocate a list longer than this maximum?
+A6. The stack can only hold 16693 calls on my compiler so that would be the maximum length for deallocateList
+
+Q7. The sort prototype takes a `ListNode*` by reference. Explain why the pointer itself needs to be passed by reference and what the consequence would be if it were not.
+A7. Passing by reference allows the original header pointer to be modified into pointing to the correct list. Sending a copy of a pointer
+
+Q8. Run time trials and provide your results that confirm that RunSort is O(N^2) . Verify you can achieve O(N) results on inputs constructed to play to its strengths.
+A8.
+Line 512 TIME_OPERATION runSort(list) (size =    10000) completed in    0.075 secs
+Line 512 TIME_OPERATION runSort(list) (size =    20000) completed in    0.378 secs
+Line 512 TIME_OPERATION runSort(list) (size =    40000) completed in    1.948 secs
+Line 512 TIME_OPERATION runSort(list) (size =    80000) completed in    8.822 secs
+Runsort runs on O(N^2) because each doubling of the size of the initial list results in n^2 four around quadruple the previous runtime
+
+Q9. Run time trials and provide your results that confirm that QuickSort is O(NlogN) . Verify the runtime degrades to O(N^2) on inputs constructed to trigger the worst case behavior.
+A9.
+This runs on a o(NlogN) runtime because the time increases between N and N^2
+Line 535 TIME_OPERATION quickSort(list) (size =    60000) completed in    0.013 secs
+Line 535 TIME_OPERATION quickSort(list) (size =   120000) completed in    0.026 secs
+Line 535 TIME_OPERATION quickSort(list) (size =   240000) completed in    0.069 secs
+Line 535 TIME_OPERATION quickSort(list) (size =   480000) completed in    0.146 secs
+
+Changing for worst case where everything is sorted backwards, we observe an o(n^2) runtime
+Line 558 TIME_OPERATION quickSort(list) (size =      500) completed in    0.001 secs
+Line 558 TIME_OPERATION quickSort(list) (size =     1000) completed in    0.003 secs
+Line 558 TIME_OPERATION quickSort(list) (size =     2000) completed in    0.012 secs
+Line 558 TIME_OPERATION quickSort(list) (size =     4000) completed in    0.046 secs
+
+
+Q10. Run the provided timing trials that compare your linked list QuickSort to a Vector sort on the same sequence and report the results. Who wins and why?
+A10. Quicksort is faster because it divides the list into smaller sections before sorting so the o(n) time for sorting is avoided with smaller secitons.

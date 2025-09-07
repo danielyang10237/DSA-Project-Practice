@@ -1,0 +1,57 @@
+Before submitting this file, make sure that there are no more TODO
+placeholders remaining in the file (and remove this comment too).
+
+Warmup
+------
+Q1. What is the value of `totalMoves` after stepping over the call to `moveTower` in `hanoiAnimation`?
+A1. The value of 'totalMoves' is 15 after calling the 'moveTower' function
+
+Q2. What is the value of the `totalMoves` variable after stepping over the first recursive sub-call?
+(In other words, within `moveTower` and just after stepping over the first recursive sub-call
+to `moveTower` inside the `else` statement.)
+A2. The value of totalMoves is 7 after stepping over the first recursive subcall
+
+Q3. After breaking at the base case of `moveTower` and then choosing Step Out, where do you end up?
+(What function are you in, and at what line number?)
+What is the value of the `totalMoves` variable at this point?
+A3. Because we are in a recursive funciton, after choosing Step Out, we end up in the general case in moveTower.
+The line number is 77 and totalMoves has a value of 1
+
+Q4. What is the smallest possible input that you used to trigger the bug in the program?
+A4. The smallest possible input i used was {-2} to trigger the bug
+
+Q5. Identify the one-character error in the code and explain why that bug causes the function
+to return the output you see when running on the minimal input you listed above.
+You should be able to specifically account for how the error causes the result to
+change from “completely correct” to “terribly wrong.”
+A5. When you use += instead of +, it changes the value for sumSoFar for the rest of the function. This matters because it prevents
+the program from eliminating the wrong value and replacing it with a value that works. If v[index] doesnt push the sum to 0, it
+needs to be removed and replaced. But the value of v[index] always remains in the next recursive call with the += operator
+
+Predict
+-------
+Q6. In your own words, describe some of the specific drawbacks to using global variables
+and explain why a program-wide constant like keypad does not suffer from the same 
+drawbacks.
+A6. Global variables make it harder to debug because the scope of where the variable can be modified or changed is the entire program. Passing in
+parameters especially in recursion narrows the scope of where variables are being changed and are easier to find in the call stack. This does
+not apply to constants like keypad because the data is not being changed/manipulated.
+
+Redistrict
+----------
+Q7. A leader of a political party in your hometown learns you just took CS106B.
+They offer you a job working on cutting-edge software that applies algorithms to optimize
+gerrymandering during the process of redistricting.
+
+What questions might you ask about this job before making a decision? What might be the drawbacks?
+Which communities would be affected by the work you're doing?
+I would question if the intent of redrawing the districts are made in the interest of a political party or faction. Drawbacks might include complex
+district lines that misrepresent the interests of the citizens' votes. Communities of the opposing political party would be harmed because their
+voting power is diminished
+
+Please write your list of 3-5 questions and be sure to include ethical considerations.
+A7.
+Would other political parties or independents approve of such redistricting?
+Do the new district lines appear rational and border geographical or demographical feature?
+Does the algorithm compare all possible redistricting plans to find the best one or does the algorthm select the first one that works?
+Are the votes from every community accurately represented compared to the other possible redistricting plans?
